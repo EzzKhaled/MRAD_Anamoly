@@ -21,6 +21,9 @@
 ## Quick Verification on a Fresh Machine
 
     cd 06_runnable_code
+    git clone https://github.com/CROVO1026/MRAD.git ref_repo_1fedf0e
+    git -C ref_repo_1fedf0e checkout 1fedf0e613343bdfa525889c800454c41b0394f7
     pip install -r requirements_v2.txt
     python -B -m pytest tests_v2 -v -p no:cacheprovider
+
 
