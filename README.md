@@ -1,3 +1,32 @@
+﻿# MRAD-CLIP v2 — Week 12 Update (18/18 Benchmarks + Phase 2 Improvements)
+
+> **Latest Deliverables (`Week 12`):** Located in [`Week12_MRAD_v2/`](./Week12_MRAD_v2/) — builds directly on the Week 11 6-benchmark archive below.  
+> **Trained Week 12 Weights & Memory Banks (Hugging Face):** https://huggingface.co/Ahmed03Ayman/mrad-clip-v2
+
+## What Is New in Week 12 (`Week12_MRAD_v2/`)
+- **Full `18/18` Zero-Shot Coverage (`14` Unified Team Metrics):** Expanded from 6 industrial datasets to all **8 industrial + 10 medical** benchmarks (`MRAD-TF`, `MRAD-FT+`, `MRAD-CLIP+`) with zero missing cells.
+- **Phase 0–3 Forensic Audits & Causal Proof (`F4 -> F2`):** Proven root cause of the `MRAD-FT` `PRO@30` vs. continuous `AUPRO@30` gap, `35/35` pytest verification, and `0.0000` shared-backbone GPU equivalence gate diff.
+- **Phase 2 Industrial Improvements (`50` Leakage-Free Wave 1 Ablations + Wave 2 Evaluation):** Locked `PAPER_EXACT` + Horizontal-Flip TTA (`0` extra parameters) improves **9/9 metrics** on the `6 MATCH_PAPER` macro mean for both `MRAD-FT+` and `MRAD-CLIP+` (`MRAD-CLIP+`: `90.34%` I-AUROC, `96.41%` P-AUROC, `87.19%` PRO@30, `89.22%` AUPRO@30) — surpassing published Paper Table 1 on `BTAD` (4/4), `DTD-Synthetic` (4/4), and `VisA PRO@30` (`88.21%`).
+- **Medical Zero-Shot Transfer (`10/10`):** `MRAD-CLIP+` reaches `97.33%` Image AUROC on Med-3 (`HeadCT`, `BrainMRI`, `Br35H`) and `87.85%` Pixel AUROC on Med-5.
+
+## Quick Links (`Week12_MRAD_v2/`)
+- **Presentation, 3-Page Gaps & Extensions Report & Final 18-Dataset Benchmark Sheet:** [`Week12_MRAD_v2/01_docs_and_reports/`](./Week12_MRAD_v2/01_docs_and_reports/)
+- **All Phase 0–3 Audits (`FINAL_SUBMISSION_REPORT.md`):** [`Week12_MRAD_v2/02_audits_all_phases/`](./Week12_MRAD_v2/02_audits_all_phases/)
+- **All 14 Executed Notebooks & Kaggle/Colab Session Links:** [`Week12_MRAD_v2/03_notebooks_and_sessions/sessions_links.md`](./Week12_MRAD_v2/03_notebooks_and_sessions/sessions_links.md)
+- **Phase 1 & Phase 2 Consolidated Metrics & Wave 1 Screening Logs:** [`Week12_MRAD_v2/04_phase1_and_phase2_outputs/`](./Week12_MRAD_v2/04_phase1_and_phase2_outputs/)
+- **220-DPI Figures, True-RGB Heatmaps & Master Thesis Tables:** [`Week12_MRAD_v2/05_phase3_visuals_and_tables/`](./Week12_MRAD_v2/05_phase3_visuals_and_tables/)
+- **Runnable Codebase (`src_v2/`, `tests_v2/`, `configs/`, `requirements_v2.txt`):** [`Week12_MRAD_v2/06_runnable_code/`](./Week12_MRAD_v2/06_runnable_code/)
+- **Week 12 Weights & Memory Banks (Hugging Face + SHA-256 Metadata):** [Ahmed03Ayman/mrad-clip-v2](https://huggingface.co/Ahmed03Ayman/mrad-clip-v2) | [`Week12_MRAD_v2/07_checkpoints_and_banks/README.md`](./Week12_MRAD_v2/07_checkpoints_and_banks/README.md)
+
+## Reproducing Unit Tests on a Fresh Machine
+
+    cd Week12_MRAD_v2/06_runnable_code
+    git clone https://github.com/CROVO1026/MRAD.git ref_repo_1fedf0e
+    git -C ref_repo_1fedf0e checkout 1fedf0e613343bdfa525889c800454c41b0394f7
+    pip install -r requirements_v2.txt
+    python -B -m pytest tests_v2 -v -p no:cacheprovider
+
+---
 # MRAD: Zero-Shot Anomaly Detection with Memory-Driven Retrieval
 
 Full **6-benchmark** reproduction, live gradient parameter audit, PRO discretization root-cause diagnostics, and direct comparison against **SubspaceAD** for our graduation project (**DefectLens**), based on the ICLR 2026 paper [MRAD (arXiv:2602.00522)](https://arxiv.org/abs/2602.00522) and official upstream repo [`CROVO1026/MRAD`](https://github.com/CROVO1026/MRAD) (pinned at commit `1fedf0e6`).
@@ -87,3 +116,4 @@ All runs follow the strict paper text protocol (`LR = 5e-4`, `BCE` image loss, s
 
 **Ahmed Ayman** & **Ezz Eldien Khaled**  
 *Computer and Communications Engineering, Faculty of Engineering, Alexandria University*
+
